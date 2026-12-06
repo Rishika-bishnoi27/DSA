@@ -3336,3 +3336,48 @@ public:
         return n == 1;
     }
 };
+
+
+
+
+
+
+
+//897. Increasing Order Search Tree
+// Example 1:
+// Input: root = [5,3,6,2,4,null,8,1,null,null,null,7,9]
+// Output: [1,null,2,null,3,null,4,null,5,null,6,null,7,null,8,null,9]
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
+    TreeNode* ans = new TreeNode(0);
+    TreeNode* head = ans;
+
+public:
+    TreeNode* increasingBST(TreeNode* root) {
+        incOrder(root);
+        return head->right;
+    }
+
+private:
+    void incOrder(TreeNode* root) {
+        if (root == nullptr) return;
+
+        incOrder(root->left);
+
+        ans->right = root;
+        root->left = nullptr;
+        ans = ans->right;
+
+        incOrder(root->right);
+    }
+};

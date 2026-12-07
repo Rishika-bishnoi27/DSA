@@ -140,3 +140,95 @@ int main(){
  
 }
  
+
+
+
+
+
+
+
+
+
+// --------------------BFS & DFS----------------------
+#include <bits/stdc++.h>
+using namespace std;
+ 
+void BFS(vector<vector<int>> &graph, int stNode, int V)
+{
+    vector<bool> visited(V, false);
+    queue<int> q;
+    q.push(stNode);
+    visited[stNode] = true;
+    while (!q.empty())
+    {
+        int node = q.front();
+        q.pop();
+        cout << node << " ";
+        for (int neighbour : graph[node])
+        {
+            if (!visited[neighbour])
+            {
+                q.push(neighbour);
+                visited[neighbour] = true;
+            }
+        }
+    }
+}
+ 
+void DFS(vector<vector<int>> &graph, int node, int V, vector<bool> &visited)
+{
+    visited[node] = true;
+    cout << node << " ";
+    for (int neighbour : graph[node])
+    {
+        if (!visited[neighbour])
+        {
+            DFS(graph, neighbour, V, visited);
+        }
+    }
+}
+ 
+int main()
+{
+ 
+    int V, E;
+    cout << "Enter number of vertices: ";
+    cin >> V;
+    cout << "Enter number of edges: ";
+    cin >> E;
+ 
+    vector<vector<int>> graph(V);
+ 
+    cout << "Enter edges \n";
+    for (int i = 0; i < E; i++)
+    {
+        int u, v;
+        cin >> u >> v;
+        graph[u].push_back(v);
+        graph[v].push_back(u);
+    }
+ 
+    cout << "\nAdjacency Matrix \n";
+    for (int i = 0; i < V; i++)
+    {
+        cout << i << ": ";
+        for (int x : graph[i])
+        {
+            cout << x << " ";
+        }
+        cout << endl;
+    }
+ 
+    int stNode;
+    cout << "\nStarting Node: ";
+    cin >> stNode;
+ 
+    cout << "\nBFS Traversal \n";
+    BFS(graph, stNode, V);
+ 
+    vector<bool> visited(V, false);
+    cout << "\nDFS Traversal \n";
+    DFS(graph, stNode, V, visited);
+ 
+    return 0;
+}

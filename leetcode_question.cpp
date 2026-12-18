@@ -3653,3 +3653,38 @@ public:
         return ans;
     }
 };
+
+
+
+
+
+// 563. Binary Tree Tilt
+// Example 1:
+// Input: root = [1,2,3]
+// Output: 1
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
+public:
+    int total=0;
+    int findTilt(TreeNode * root){
+        dfs(root);
+        return total;
+    }
+    int dfs(TreeNode* Node) {
+        if(!Node) return 0;
+        int totall=dfs(Node->left);
+        int totalr=dfs(Node->right);
+        total+=abs(totall-totalr);
+        return Node->val+totall+totalr;
+    }
+};

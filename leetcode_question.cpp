@@ -3784,3 +3784,47 @@ private:
         return std::max(left, right) + 1;
     }
 };
+
+
+
+
+// 1971. Find if Path Exists in Graph
+// Example 1:
+// Input: n = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2
+// Output: true
+// Explanation: There are two paths from vertex 0 to vertex 2:
+// - 0 → 1 → 2
+// - 0 → 2
+class Solution {
+public:
+    bool solve(vector<vector<int>>&adjList,int src,int dest,vector<int>&visited){
+        // we will solve with the bfs 
+        queue<int> q;
+        q.push(src);
+        visited[src]=true;
+        while(!q.empty()){
+            int frontNode = q.front();
+            q.pop();
+            if(frontNode==dest) return true;
+            int n = adjList[frontNode].size();
+            for(int i=0;i<n;i++){
+                if(!visited[adjList[frontNode][i]]){
+                    q.push(adjList[frontNode][i]);
+                    visited[adjList[frontNode][i]]=true;
+                }
+            }
+        }
+        return false;
+    }
+    bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
+        vector<vector<int>> adjList(n);
+        for(auto it : edges){
+            int u = it[0];
+            int v = it[1];
+            adjList[u].push_back(v);
+            adjList[v].push_back(u);
+        }
+        vector<int> visited(n,false);
+        return solve(adjList,source,destination,visited);
+    }
+};

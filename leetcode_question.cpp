@@ -3874,3 +3874,43 @@ public:
         return false;
     }
 };
+
+
+
+
+// 2331. Evaluate Boolean Binary Tree
+// Example 1:
+// Input: root = [2,1,3,null,null,0,1]
+// Output: true
+// Explanation: The above diagram illustrates the evaluation process.
+// The AND node evaluates to False AND True = False.
+// The OR node evaluates to True OR False = True.
+// The root node evaluates to True, so we return true.
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
+public:
+    bool evaluateTree(TreeNode* root) {
+        if(root->val==0 || root->val==1){
+            return root->val;
+        }
+        bool a = evaluateTree(root->left);
+        bool b = evaluateTree(root->right);
+        if(root->val==2){
+            return a || b;
+        }
+        else{
+            return a && b;
+        }
+
+    }
+};

@@ -4108,3 +4108,41 @@ public:
         return a1==a2;
     }
 };
+
+
+
+
+
+// 617. Merge two binary trees
+// Example 1:
+// Input: root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7]
+// Output: [3,4,5,5,4,null,7]
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
+public:
+    TreeNode* mergeTrees(TreeNode* root1, TreeNode* root2) {
+        if (!root1){
+            return root2;
+        }
+        if (!root1){
+            return root1;
+        }
+        if(root1 && root2){
+            TreeNode* root=new TreeNode(root1->val + root2->val);
+            root->left=mergeTrees(root1->left,root2->left);
+            root->right=mergeTrees(root1->right,root2->right);
+            return root;
+        }
+        return root1;
+    }
+};

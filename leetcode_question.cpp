@@ -4146,3 +4146,30 @@ public:
         return root1;
     }
 };
+
+
+
+
+
+
+
+// 2053. Kth Distinct String in an Array
+// Example 1:
+// Input: arr = ["d","b","c","b","c","a"], k = 2
+// Output: "a"
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string, int> freq;
+        for (const string& s : arr) {
+            freq[s]++;
+        }
+        for (const string& s : arr) {
+            if (freq[s] == 1) {
+                k--;
+                if (k == 0) return s;
+            }
+        }
+        return "";
+    }
+};

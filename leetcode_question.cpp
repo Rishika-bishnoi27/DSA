@@ -4173,3 +4173,18 @@ public:
         return "";
     }
 };
+
+
+
+
+
+// 1791. Find Center of Star Graph
+// Example 1:
+// Input: edges = [[1,2],[2,3],[4,2]]
+// Output: 2
+class Solution {
+public:
+    int findCenter(auto& A) {
+        return A[0][0] == A[1][0] || A[0][0] == A[1][1] ? A[0][0] : A[0][1];
+    }
+};

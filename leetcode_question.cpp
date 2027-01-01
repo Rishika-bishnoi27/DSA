@@ -4188,3 +4188,19 @@ public:
         return A[0][0] == A[1][0] || A[0][0] == A[1][1] ? A[0][0] : A[0][1];
     }
 };
+
+
+
+
+
+// 278. First Bad Version
+// Example 1:
+// Input: n = 5, bad = 4
+// Output: 4
+class Solution {
+public:
+    int firstBadVersion(int n) {
+        auto versions = views::iota(1, n);
+        return ranges::lower_bound(versions, true, {}, isBadVersion) - versions.begin() + 1;
+    }
+};
